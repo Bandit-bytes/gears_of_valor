@@ -5,6 +5,7 @@
 Legendary armor sets and weapons, each with its own set bonus or ability.
 
 [![CurseForge](https://img.shields.io/curseforge/dt/1240760?logo=curseforge&label=CurseForge&color=F16436)](https://www.curseforge.com/projects/1240760)
+[![Modrinth](https://img.shields.io/badge/Modrinth-Gears%20of%20Valor-00AF5C?logo=modrinth&logoColor=white)](https://modrinth.com/mod/gears-of-valor)
 ![Minecraft](https://img.shields.io/badge/Minecraft-1.21.1%20%7C%201.20.1-62B47A)
 ![Loaders](https://img.shields.io/badge/Loaders-Fabric%20%7C%20NeoForge%20%7C%20Forge-8A6FD1)
 
