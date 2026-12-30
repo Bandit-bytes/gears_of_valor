@@ -1,5 +1,6 @@
 plugins {
     id 'com.github.johnrengelman.shadow'
+    id 'me.modmuss50.mod-publish-plugin'
 }
 
 architectury {
@@ -57,4 +58,33 @@ shadowJar {
 
 remapJar {
     inputFile.set shadowJar.archiveFile
+}
+
+publishMods {
+    file = remapJar.archiveFile
+    displayName = "Gears of Valor ${project.version} (NeoForge)"
+    version = project.version.toString()
+    changelog = providers.gradleProperty("changelog").getOrElse("Gears of Valor ${project.version}")
+    type = STABLE
+    modLoaders.add("neoforge")
+    dryRun = !providers.gradleProperty("publish").isPresent()
+
+    curseforge {
+        accessToken = providers.gradleProperty("curseforge_token")
+        projectId = "1240760"
+        minecraftVersions.add("1.21.1")
+        javaVersions.add(JavaVersion.VERSION_21)
+        clientRequired = true
+        serverRequired = true
+        requires("architectury-api", "azurelib")
+        optional("better-combat-by-daedelus", "skin-layers-3d")
+    }
+
+    modrinth {
+        accessToken = providers.gradleProperty("modrinth_token")
+        projectId = "bLSI4sRs"
+        minecraftVersions.add("1.21.1")
+        requires("architectury-api", "azurelib")
+        optional("better-combat", "3dskinlayers")
+    }
 }
